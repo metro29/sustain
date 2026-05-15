@@ -6,6 +6,7 @@ import { FormEvent, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { getSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase";
+import { getAuthCallbackUrl } from "@/lib/site-url";
 import { hudEase } from "@/lib/motion";
 
 const inputClass =
@@ -40,16 +41,20 @@ export function SignupClient() {
       return;
     }
     setLoading(true);
-    const origin =
-      typeof window !== "undefined" ? window.location.origin : "";
+    const emailRedirectTo = getAuthCallbackUrl(next);
+    if (!emailRedirectTo) {
+      setLoading(false);
+      setError(
+        "Could not determine the app URL for email confirmation. Set NEXT_PUBLIC_SITE_URL to your production origin (e.g. https://sustain-project.vercel.app).",
+      );
+      return;
+    }
     const { data, error: signErr } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
         data: { username: username.trim() || undefined },
-        emailRedirectTo: origin
-          ? `${origin}/auth/callback?next=${encodeURIComponent(next)}`
-          : undefined,
+        emailRedirectTo,
       },
     });
     setLoading(false);
