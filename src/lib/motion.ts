@@ -8,13 +8,13 @@ export const hudTransition: Transition = {
 };
 
 export const hudTransitionSlow: Transition = {
-  duration: 0.65,
+  duration: 0.52,
   ease: hudEase,
 };
 
 export function staggerContainer(
-  stagger = 0.09,
-  delayChildren = 0.04,
+  stagger = 0.06,
+  delayChildren = 0.02,
 ): Variants {
   return {
     hidden: { opacity: 0 },
@@ -26,20 +26,20 @@ export function staggerContainer(
 }
 
 export const fadeSlideUp: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: hudTransitionSlow,
+    transition: { duration: 0.42, ease: hudEase },
   },
 };
 
 export const fadeSlideUpShort: Variants = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 0, y: 10 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: hudTransition,
+    transition: { duration: 0.36, ease: hudEase },
   },
 };
 
@@ -63,8 +63,13 @@ export const navItem: Variants = {
 export const navContainer: Variants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.055, delayChildren: 0.12 },
+    transition: { staggerChildren: 0.04, delayChildren: 0.06 },
   },
 };
 
-export const viewportOnce = { once: true, margin: "-60px" as const };
+/** Triggers earlier while fast-scrolling (expanded root + low visible threshold). */
+export const viewportOnce = {
+  once: true,
+  amount: 0.08 as const,
+  margin: "100px 0px 100px 0px" as const,
+};

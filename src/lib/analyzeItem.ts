@@ -22,6 +22,12 @@ export async function analyzeItem(data: AnalyzePayload): Promise<AnalyzeResult> 
       ...(data.barcode && data.barcode.trim()
         ? { barcode: data.barcode.trim() }
         : {}),
+      ...(data.countryOfOrigin && data.countryOfOrigin.trim()
+        ? { countryOfOrigin: data.countryOfOrigin.trim() }
+        : {}),
+      ...(data.labelOcrRaw && data.labelOcrRaw.trim()
+        ? { labelOcrRaw: data.labelOcrRaw.trim() }
+        : {}),
     }),
   });
 
@@ -45,5 +51,8 @@ export async function analyzeItem(data: AnalyzePayload): Promise<AnalyzeResult> 
     brand: data.brand.trim(),
     productType: data.productType.trim(),
     material: (data.material ?? "").trim(),
+    ...(data.labelOcrRaw?.trim()
+      ? { labelOcrRaw: data.labelOcrRaw.trim() }
+      : {}),
   });
 }

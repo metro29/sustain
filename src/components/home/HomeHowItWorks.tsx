@@ -70,7 +70,7 @@ export function HomeHowItWorks() {
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportOnce}
-            transition={{ duration: 0.55, ease: hudEase, delay: index * 0.08 }}
+            transition={{ duration: 0.42, ease: hudEase, delay: index * 0.04 }}
           >
             <GlassCard
               eyebrow={step.eyebrow}

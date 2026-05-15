@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { PrimaryButton } from "@/components/ui/PrimaryButton";
 import { HUDText } from "@/components/ui/HUDText";
 import { SectionContainer } from "@/components/layout/SectionContainer";
+import { SectionRule } from "@/components/layout/SectionRule";
 import { hudEase, staggerContainer } from "@/lib/motion";
 
 const container = staggerContainer(0.11, 0.06);
@@ -76,6 +77,8 @@ export function Hero() {
           </PrimaryButton>
         </motion.div>
       </motion.div>
+
+      <SectionRule className="mt-16 sm:mt-20" />
     </SectionContainer>
   );
 }

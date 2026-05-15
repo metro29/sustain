@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionContainer } from "@/components/layout/SectionContainer";
+import { SectionRule } from "@/components/layout/SectionRule";
 import { HUDText } from "@/components/ui/HUDText";
 import { hudEase, viewportOnce } from "@/lib/motion";
 
@@ -49,7 +50,14 @@ const tiles = [
 export function HomeFeatureGrid() {
   return (
     <SectionContainer id="showcase" className="scroll-mt-24 pb-24 sm:pb-32">
-      <div className="mb-12 max-w-2xl space-y-3 sm:mb-16">
+      <SectionRule dense className="mb-10 sm:mb-12" />
+      <motion.div
+        className="mb-12 max-w-2xl space-y-3 sm:mb-16"
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={viewportOnce}
+        transition={{ duration: 0.42, ease: hudEase }}
+      >
         <HUDText as="p" variant="eyebrow" className="text-mint/80">
           Feature showcase
         </HUDText>
@@ -60,7 +68,7 @@ export function HomeFeatureGrid() {
           Scanner, wardrobe, analytics, and presentation mode — each module tuned
           for obsidian HUD clarity.
         </HUDText>
-      </div>
+      </motion.div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map((tile, index) => (
@@ -69,7 +77,7 @@ export function HomeFeatureGrid() {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportOnce}
-            transition={{ duration: 0.5, ease: hudEase, delay: index * 0.05 }}
+            transition={{ duration: 0.4, ease: hudEase, delay: index * 0.03 }}
           >
             <Link href={tile.href} className="group block h-full">
               <GlassCard

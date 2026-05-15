@@ -11,7 +11,26 @@
   --accent-soft: rgba(77, 176, 168, 0.1);
   --accent-glow: rgba(77, 176, 168, 0.14);
   --grid-line: rgba(94, 180, 172, 0.035);
+  --cyber-scan: rgba(77, 176, 168, 0.04);
   /* Legacy token aliases */
+  --mint: var(--accent);
+  --mint-soft: var(--accent-soft);
+  --mint-glow: var(--accent-glow);
+}
+
+/* Light “terminal bloom” — high-contrast cyber deck */
+html.light {
+  --background: #e4edf4;
+  --foreground: #0a1018;
+  --muted: #3d4f62;
+  --surface-elevated: rgba(255, 255, 255, 0.82);
+  --surface-muted: rgba(248, 252, 255, 0.92);
+  --border-subtle: rgba(8, 40, 55, 0.12);
+  --accent: #0891a8;
+  --accent-soft: rgba(8, 145, 168, 0.12);
+  --accent-glow: rgba(8, 145, 168, 0.22);
+  --grid-line: rgba(8, 80, 110, 0.07);
+  --cyber-scan: rgba(8, 145, 168, 0.06);
   --mint: var(--accent);
   --mint-soft: var(--accent-soft);
   --mint-glow: var(--accent-glow);
@@ -74,9 +93,26 @@
   text-shadow: 0 0 24px rgba(77, 176, 168, 0.12);
 }
 
+html.light .text-glow-mint {
+  text-shadow:
+    0 0 1px rgba(8, 145, 168, 0.35),
+    0 0 18px rgba(8, 145, 168, 0.18);
+}
+
 @utility hud-grid {
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+@utility cyber-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    var(--cyber-scan) 2px,
+    var(--cyber-scan) 3px
+  );
+  mix-blend-mode: overlay;
 }

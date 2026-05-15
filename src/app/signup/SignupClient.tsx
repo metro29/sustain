@@ -6,7 +6,6 @@ import { FormEvent, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { getSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase";
-import { getAuthCallbackUrl } from "@/lib/site-url";
 import { hudEase } from "@/lib/motion";
 
 const inputClass =
@@ -25,12 +24,10 @@ export function SignupClient() {
   const [username, setUsername] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    setInfo(null);
     if (!isSupabaseConfigured()) {
       setError("Supabase environment variables are missing.");
       return;
@@ -41,20 +38,11 @@ export function SignupClient() {
       return;
     }
     setLoading(true);
-    const emailRedirectTo = getAuthCallbackUrl(next);
-    if (!emailRedirectTo) {
-      setLoading(false);
-      setError(
-        "Could not determine the app URL for email confirmation. Set NEXT_PUBLIC_SITE_URL to your production origin (e.g. https://sustain-project.vercel.app).",
-      );
-      return;
-    }
     const { data, error: signErr } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
         data: { username: username.trim() || undefined },
-        emailRedirectTo,
       },
     });
     setLoading(false);
@@ -67,8 +55,8 @@ export function SignupClient() {
       router.refresh();
       return;
     }
-    setInfo(
-      "Check your email to confirm your account, then return here to sign in.",
+    setError(
+      "No session was created. In Supabase → Authentication → Providers → Email, turn off “Confirm email” so new accounts can sign in immediately.",
     );
   }
 
@@ -142,11 +130,6 @@ export function SignupClient() {
         {error ? (
           <p className="rounded-sm border border-red-500/35 bg-red-500/[0.08] px-3 py-2 text-sm text-red-100">
             {error}
-          </p>
-        ) : null}
-        {info ? (
-          <p className="rounded-sm border border-mint/30 bg-mint/[0.08] px-3 py-2 text-sm text-mint/95">
-            {info}
           </p>
         ) : null}
 

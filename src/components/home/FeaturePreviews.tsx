@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionContainer } from "@/components/layout/SectionContainer";
+import { SectionRule } from "@/components/layout/SectionRule";
 import { HUDText } from "@/components/ui/HUDText";
 import {
   fadeSlideUp,
@@ -41,6 +42,7 @@ const features = [
 export function FeaturePreviews() {
   return (
     <SectionContainer id="capabilities" className="scroll-mt-24 pb-24 sm:pb-32">
+      <SectionRule dense className="mb-10 sm:mb-12" />
       <div className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
         <motion.div
           className="max-w-xl space-y-3"
@@ -71,7 +73,7 @@ export function FeaturePreviews() {
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportOnce}
-          transition={{ duration: 0.48, ease: hudEase, delay: 0.16 }}
+          transition={{ duration: 0.4, ease: hudEase, delay: 0.06 }}
         >
           Build: Obsidian HUD / Mint signal
         </motion.p>
@@ -84,7 +86,7 @@ export function FeaturePreviews() {
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportOnce}
-            transition={{ duration: 0.55, ease: hudEase, delay: index * 0.08 }}
+            transition={{ duration: 0.42, ease: hudEase, delay: index * 0.04 }}
           >
             <GlassCard
               eyebrow={feature.eyebrow}

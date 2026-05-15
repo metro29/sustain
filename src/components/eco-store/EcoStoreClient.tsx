@@ -9,6 +9,7 @@ import {
   LOW_IMPACT_BRANDS,
   TOP_MATERIALS,
 } from "@/lib/eco-catalog";
+import { EcoStoreMap } from "@/components/eco-store/EcoStoreMap";
 import { HUDText } from "@/components/ui/HUDText";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { hudEase, viewportOnce } from "@/lib/motion";
@@ -33,6 +34,8 @@ export function EcoStoreClient({ wardrobe }: Props) {
           guidance and verified-brand anchors—no checkout, just better decisions.
         </HUDText>
       </header>
+
+      <EcoStoreMap />
 
       <section className="space-y-5">
         <h2 className="text-lg font-medium text-foreground sm:text-xl">
@@ -119,28 +122,6 @@ export function EcoStoreClient({ wardrobe }: Props) {
               <p className="mt-1 text-xs text-muted">{b.focus}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="surface-card p-6 sm:p-8">
-        <h2 className="text-lg font-medium text-foreground">Replace my wardrobe (guided)</h2>
-        <p className="mt-2 max-w-2xl text-sm text-muted">
-          Walk each saved garment, compare alternatives, and estimate uplift before you buy
-          anything new. Pair this view with the wardrobe tab for per-item upgrade notes.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link
-            href="/wardrobe"
-            className="rounded-lg border border-accent/30 bg-accent/[0.08] px-4 py-2.5 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-foreground hover:border-accent/50"
-          >
-            Open wardrobe upgrades
-          </Link>
-          <Link
-            href="/dashboard"
-            className="rounded-lg border border-white/[0.1] px-4 py-2.5 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted hover:text-foreground"
-          >
-            View impact dashboard
-          </Link>
         </div>
       </section>
     </SectionContainer>

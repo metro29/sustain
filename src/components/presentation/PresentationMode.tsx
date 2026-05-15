@@ -67,6 +67,7 @@ export function PresentationMode() {
         brand: "Helio Loom Labs",
         productType: "Ocean-recovered shell",
         material: "regenerative nylon, solution-dyed",
+        source: "manual",
       };
       setAnalysisCtx(ctx);
       try {
@@ -193,7 +194,11 @@ export function PresentationMode() {
                     Running guided analysis…
                   </p>
                 ) : (
-                  <ImpactResultsPanel result={result} context={analysisCtx} />
+                  <ImpactResultsPanel
+                    result={result}
+                    context={analysisCtx}
+                    pipelineStep={3}
+                  />
                 )}
               </div>
             ) : null}

@@ -8,6 +8,7 @@ import { HomeFinalCta } from "@/components/home/HomeFinalCta";
 import { SignalStrip } from "@/components/home/SignalStrip";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { SectionRule } from "@/components/layout/SectionRule";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <HomeFeatureGrid />
         <HomeQuote />
         <SignalStrip />
+        <SectionRule dense className="py-1 sm:py-2" />
         <HomeFinalCta />
         <SiteFooter />
       </div>

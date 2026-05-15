@@ -64,6 +64,8 @@ export function BarcodeScannerHud({
   const [sessionActive, setSessionActive] = useState(false);
   const [uiPhase, setUiPhase] = useState<UiPhase>("idle");
   const [scannerError, setScannerError] = useState<string | null>(null);
+  const [torchSupported, setTorchSupported] = useState(false);
+  const [torchOn, setTorchOn] = useState(false);
   const engineRef = useRef<import("html5-qrcode").Html5Qrcode | null>(null);
   const handledRef = useRef(false);
 
@@ -94,6 +96,13 @@ export function BarcodeScannerHud({
       void stopEngine();
     };
   }, [stopEngine]);
+
+  useEffect(() => {
+    if (!sessionActive) {
+      setTorchSupported(false);
+      setTorchOn(false);
+    }
+  }, [sessionActive]);
 
   useLayoutEffect(() => {
     if (!sessionActive) return;
@@ -126,6 +135,7 @@ export function BarcodeScannerHud({
         const engine = new Html5Qrcode(regionId, {
           verbose: false,
           formatsToSupport,
+          useBarCodeDetectorIfSupported: true,
         });
         engineRef.current = engine;
 
@@ -153,7 +163,7 @@ export function BarcodeScannerHud({
 
         const qrbox = (vw: number, vh: number) => {
           const edge = Math.min(vw, vh);
-          const size = Math.max(140, Math.floor(edge * 0.72));
+          const size = Math.max(160, Math.floor(edge * 0.78));
           return { width: size, height: size };
         };
 
@@ -163,7 +173,7 @@ export function BarcodeScannerHud({
           setUiPhase("detected");
           await stopEngine();
           if (cancelled) return;
-          await new Promise((r) => setTimeout(r, 380));
+          await new Promise((r) => setTimeout(r, 160));
           if (cancelled) return;
           setSessionActive(false);
           setUiPhase("idle");
@@ -176,7 +186,11 @@ export function BarcodeScannerHud({
 
         await engine.start(
           cameraId,
-          { fps: 12, qrbox, aspectRatio: 1.777 },
+          {
+            fps: 18,
+            qrbox,
+            aspectRatio: 1.777,
+          },
           onSuccess,
           onScanError,
         );
@@ -186,6 +200,14 @@ export function BarcodeScannerHud({
           return;
         }
         setUiPhase("scanning");
+        try {
+          const caps = engine.getRunningTrackCameraCapabilities();
+          setTorchSupported(caps.torchFeature().isSupported());
+          setTorchOn(!!caps.torchFeature().value());
+        } catch {
+          setTorchSupported(false);
+          setTorchOn(false);
+        }
       } catch (e) {
         if (cancelled) return;
         setScannerError(mapScannerFailure(e));
@@ -215,6 +237,20 @@ export function BarcodeScannerHud({
   const frameActive =
     sessionActive && (uiPhase === "initializing" || uiPhase === "scanning");
 
+  async function toggleTorch() {
+    const engine = engineRef.current;
+    if (!engine?.isScanning) return;
+    try {
+      const caps = engine.getRunningTrackCameraCapabilities();
+      const tf = caps.torchFeature();
+      if (!tf.isSupported()) return;
+      await tf.apply(!torchOn);
+      setTorchOn(!!tf.value());
+    } catch {
+      /* ignore */
+    }
+  }
+
   return (
     <div className="relative overflow-hidden rounded-xl border border-white/[0.09] bg-white/[0.03] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl md:p-6">
       <div
@@ -235,6 +271,10 @@ export function BarcodeScannerHud({
             <p className="mt-1 text-sm text-foreground">
               Live barcode capture (rear camera on phones, webcam on desktop)
             </p>
+            <p className="mt-2 max-w-md text-xs text-muted">
+              Fill the guide frame, hold steady, and avoid glare on glossy tags. Use
+              torch in low light when your device supports it.
+            </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {!sessionActive ? (
@@ -252,19 +292,36 @@ export function BarcodeScannerHud({
                 Start barcode scan
               </motion.button>
             ) : (
-              <motion.button
-                type="button"
-                onClick={() => {
-                  setSessionActive(false);
-                  setUiPhase("idle");
-                  void stopEngine();
-                }}
-                className="rounded-sm border border-white/[0.16] bg-white/[0.05] px-4 py-2 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted transition-colors hover:border-red-400/35 hover:text-foreground"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Stop camera
-              </motion.button>
+              <>
+                {torchSupported ? (
+                  <motion.button
+                    type="button"
+                    onClick={() => void toggleTorch()}
+                    className={`rounded-lg border px-4 py-2 font-mono text-[0.6rem] uppercase tracking-[0.2em] transition-colors ${
+                      torchOn
+                        ? "border-amber-400/40 bg-amber-500/15 text-amber-100"
+                        : "border-white/[0.14] bg-white/[0.05] text-muted hover:border-accent/35 hover:text-foreground"
+                    }`}
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    {torchOn ? "Torch off" : "Torch on"}
+                  </motion.button>
+                ) : null}
+                <motion.button
+                  type="button"
+                  onClick={() => {
+                    setSessionActive(false);
+                    setUiPhase("idle");
+                    void stopEngine();
+                  }}
+                  className="rounded-sm border border-white/[0.16] bg-white/[0.05] px-4 py-2 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted transition-colors hover:border-red-400/35 hover:text-foreground"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Stop camera
+                </motion.button>
+              </>
             )}
           </div>
         </div>

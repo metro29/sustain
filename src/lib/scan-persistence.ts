@@ -7,6 +7,9 @@ export type ScanPersistenceContext = {
   brand: string;
   productType: string;
   material: string;
+  countryOfOrigin?: string | null;
+  labelOcrText?: string | null;
+  source?: "barcode" | "manual" | "label_ocr";
 };
 
 function normalizeMaterial(value: string): string | null {

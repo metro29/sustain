@@ -1,3 +1,9 @@
+import {
+  buildResaleEstimate,
+  parseResaleFromUnknown,
+  type ResaleEstimate,
+} from "@/lib/resale-estimate";
+
 export type LaborRisk = "low" | "medium" | "high";
 
 export type EcoAlternative = {
@@ -23,6 +29,10 @@ export type AnalyzePayload = {
   material?: string;
   /** Optional client-only tag; forwarded in POST body when present. */
   barcode?: string;
+  /** Country / region of origin from care label when known. */
+  countryOfOrigin?: string;
+  /** Verbatim label OCR text used to ground the sustainability model. */
+  labelOcrRaw?: string;
 };
 
 export type AnalyzeResult = {
@@ -45,6 +55,15 @@ export type AnalyzeResult = {
   alternatives: EcoAlternative[];
   /** Short “chain-of-thought lite” for judges / transparency. */
   aiReasoning: string;
+  /** Modeled peer resale band (USD). */
+  resaleEstimate: ResaleEstimate;
+  /** How this analysis was sourced (optional; set client-side after parse). */
+  capture?: {
+    source: "barcode" | "manual" | "label_ocr";
+    labelOcrRaw?: string;
+    countryOfOrigin?: string | null;
+    otherLabels?: string[];
+  };
 };
 
 export function parseLaborRisk(value: unknown): LaborRisk {
@@ -209,6 +228,7 @@ export function buildDefaultAlternatives(input: {
 function uncertaintyFor(input: {
   brand: string;
   material: string;
+  labelOcrRaw?: string;
 }): string {
   const parts: string[] = [];
   if (input.brand.toLowerCase() === "unknown") {
@@ -216,6 +236,11 @@ function uncertaintyFor(input: {
   }
   if (!input.material.trim() || input.material.toLowerCase() === "unknown") {
     parts.push("Fiber composition is missing — water and chemistry ranges are wider.");
+  }
+  if (input.labelOcrRaw?.trim()) {
+    parts.push(
+      "Label text comes from OCR — misreads on small type, folds, or glare can skew fiber or origin reads.",
+    );
   }
   parts.push("Figures are modeled indicators, not lab certifications or audits.");
   return parts.join(" ");
@@ -230,6 +255,7 @@ export function enrichAnalyzeResult(
     | "scoreBreakdown"
     | "alternatives"
     | "aiReasoning"
+    | "resaleEstimate"
   > & {
     confidencePct?: number;
     scoreExplanation?: string;
@@ -237,8 +263,14 @@ export function enrichAnalyzeResult(
     scoreBreakdown?: Partial<ScoreBreakdown>;
     alternatives?: EcoAlternative[];
     aiReasoning?: string;
+    resaleEstimate?: ResaleEstimate;
   },
-  input: { brand: string; productType: string; material: string },
+  input: {
+    brand: string;
+    productType: string;
+    material: string;
+    labelOcrRaw?: string;
+  },
   seed: number,
 ): AnalyzeResult {
   const breakdown =
@@ -297,10 +329,26 @@ export function enrichAnalyzeResult(
 
   const aiReasoning =
     partial.aiReasoning?.trim() ||
-    `Signals prioritized: declared materials (${input.material || "unspecified"}), garment class (“${input.productType}”), brand tier proxy (“${input.brand}”), then heuristic benchmarks for water/carbon. Labor band from region defaults where brand trace is incomplete.`;
+    (input.labelOcrRaw?.trim()
+      ? `Label OCR text was used as primary evidence for fibers and origin; garment class (“${input.productType}”) and brand (“${input.brand}”) refine benchmarks. Water/carbon bands follow material chemistry and typical finishing for this category.`
+      : `Signals prioritized: declared materials (${input.material || "unspecified"}), garment class (“${input.productType}”), brand tier proxy (“${input.brand}”), then heuristic benchmarks for water/carbon. Labor band from region defaults where brand trace is incomplete.`);
+
+  const resaleEstimate =
+    partial.resaleEstimate &&
+    Number.isFinite(partial.resaleEstimate.lowUsd) &&
+    Number.isFinite(partial.resaleEstimate.highUsd) &&
+    partial.resaleEstimate.highUsd >= partial.resaleEstimate.lowUsd
+      ? partial.resaleEstimate
+      : buildResaleEstimate({
+          sustainabilityScore: partial.sustainabilityScore,
+          durabilityScore: partial.durabilityScore,
+          brand: input.brand,
+          productType: input.productType,
+        });
 
   return {
     ...partial,
+    resaleEstimate,
     confidencePct,
     scoreExplanation: clampSummary(scoreExplanation),
     uncertaintyNotes: clampSummary(uncertaintyNotes),
@@ -312,7 +360,12 @@ export function enrichAnalyzeResult(
 
 export function parseAnalyzeResult(
   payload: unknown,
-  input?: { brand: string; productType: string; material: string },
+  input?: {
+    brand: string;
+    productType: string;
+    material: string;
+    labelOcrRaw?: string;
+  },
 ): AnalyzeResult {
   if (!payload || typeof payload !== "object") {
     throw new Error("Invalid response from server.");
@@ -339,6 +392,7 @@ export function parseAnalyzeResult(
     brand: String(o.brand ?? "Unknown"),
     productType: String(o.productType ?? "Unknown"),
     material: String(o.material ?? ""),
+    labelOcrRaw: undefined,
   };
 
   const seed = Math.abs(
@@ -359,6 +413,7 @@ export function parseAnalyzeResult(
     scoreBreakdown: parseScoreBreakdownFromUnknown(o.scoreBreakdown),
     alternatives: parseAlternativesFromUnknown(o.alternatives),
     aiReasoning: String(o.aiReasoning ?? ""),
+    resaleEstimate: parseResaleFromUnknown(o.resaleEstimate),
   };
 
   return enrichAnalyzeResult(base, ctx, seed);

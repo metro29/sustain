@@ -35,7 +35,7 @@ export function SignalStrip() {
   return (
     <SectionContainer
       id="signal"
-      className="scroll-mt-24 border-y border-white/[0.06] bg-white/[0.02] py-14 backdrop-blur-sm sm:py-16"
+      className="scroll-mt-24 border-y border-white/[0.06] bg-white/[0.02] py-12 backdrop-blur-sm sm:py-14 [html.light_&]:border-cyan-900/10 [html.light_&]:bg-cyan-50/30"
     >
       <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <motion.div

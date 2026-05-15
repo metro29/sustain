@@ -32,7 +32,7 @@ const stats = [
 
 export function HomeLiveMetrics() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "120px 0px 120px 0px", amount: 0.08 });
   const v0 = useAnimatedNumber(stats[0].value, inView, 2.4);
   const v1 = useAnimatedNumber(stats[1].value, inView, 2.6);
   const v2 = useAnimatedNumber(stats[2].value, inView, 2.8);
@@ -83,7 +83,7 @@ export function HomeLiveMetrics() {
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportOnce}
-            transition={{ duration: 0.5, ease: hudEase, delay: 0.06 * i }}
+            transition={{ duration: 0.42, ease: hudEase, delay: 0.04 * i }}
             className="rounded-xl border border-white/[0.09] bg-black/35 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
           >
             <p className="font-mono text-[0.6rem] uppercase tracking-[0.22em] text-muted">

@@ -20,7 +20,7 @@ export function GlassCard({
   return (
     <div
       {...rest}
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-surface-elevated/90 p-6 shadow-sm backdrop-blur-xl transition-[transform,box-shadow,border-color] duration-200 ease-out will-change-transform hover:-translate-y-0.5 hover:border-accent/20 hover:shadow-md md:p-7 ${className}`}
+      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-surface-elevated/90 p-6 shadow-sm backdrop-blur-xl transition-[transform,box-shadow,border-color] duration-200 ease-out will-change-transform hover:-translate-y-1 hover:border-accent/25 hover:shadow-[0_14px_44px_rgba(0,0,0,0.38),0_0_22px_var(--accent-glow)] md:p-7 [html.light_&]:border-slate-300/60 [html.light_&]:shadow-[0_8px_28px_rgba(6,80,100,0.08)] [html.light_&]:hover:border-cyan-600/35 [html.light_&]:hover:shadow-[0_16px_40px_rgba(6,80,100,0.12)] ${className}`}
     >
       <div
         aria-hidden
