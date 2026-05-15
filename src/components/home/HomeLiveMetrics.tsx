@@ -27,7 +27,7 @@ function useAnimatedNumber(target: number, enabled: boolean, duration = 2.2) {
 const stats = [
   { label: "Garments analyzed", value: 128_742 },
   { label: "Liters tracked", value: 42_900_000 },
-  { label: "Carbon signals computed", value: 3_180_000 },
+  { label: "Carbon footprint modeled", value: 3_180_000 },
 ] as const;
 
 export function HomeLiveMetrics() {
@@ -41,7 +41,7 @@ export function HomeLiveMetrics() {
   return (
     <SectionContainer
       id="metrics"
-      className="scroll-mt-24 border-y border-white/[0.06] bg-white/[0.02] py-16 backdrop-blur-sm sm:py-20"
+      className="scroll-mt-24 border-y border-white/[0.06] bg-white/[0.02] py-12 backdrop-blur-sm sm:py-16 [html.light_&]:border-cyan-900/10 [html.light_&]:bg-cyan-50/35"
     >
       <div ref={ref} className="mb-10 max-w-2xl space-y-3">
         <motion.div
@@ -61,7 +61,7 @@ export function HomeLiveMetrics() {
           transition={{ duration: 0.5, ease: hudEase, delay: 0.06 }}
         >
           <HUDText as="h2" variant="title">
-            Network-scale signal
+            Network-scale throughput
           </HUDText>
         </motion.div>
         <motion.p
@@ -84,7 +84,7 @@ export function HomeLiveMetrics() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportOnce}
             transition={{ duration: 0.42, ease: hudEase, delay: 0.04 * i }}
-            className="rounded-xl border border-white/[0.09] bg-black/35 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+            className="rounded-xl border border-white/[0.09] bg-surface-muted/80 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] [html.light_&]:border-cyan-900/12 [html.light_&]:bg-white/90 [html.light_&]:shadow-[0_4px_24px_rgba(6,80,100,0.06)]"
           >
             <p className="font-mono text-[0.6rem] uppercase tracking-[0.22em] text-muted">
               {s.label}

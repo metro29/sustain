@@ -24,7 +24,7 @@ export function SiteFooter() {
   return (
     <motion.footer
       id="status"
-      className="scroll-mt-24 border-t border-white/[0.06] bg-black/40 py-10"
+      className="scroll-mt-24 border-t border-white/[0.06] bg-surface-muted/50 py-8 transition-colors [html.light_&]:border-cyan-900/10 [html.light_&]:bg-white/75"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={viewportOnce}

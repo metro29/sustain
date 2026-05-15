@@ -23,7 +23,7 @@ function getServerSnapshot() {
   return "dark";
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = "" }: { className?: string }) {
   const mode = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const light = mode === "light";
 
@@ -43,7 +43,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-pressed={light}
       aria-label={light ? "Switch to dark interface" : "Switch to light interface"}
-      className="relative flex h-9 w-9 items-center justify-center rounded-md border border-white/[0.12] bg-black/30 text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-accent/40 hover:text-foreground [html.light_&]:border-cyan-800/30 [html.light_&]:bg-white [html.light_&]:text-cyan-800 [html.light_&]:shadow-[0_0_20px_rgba(6,182,212,0.15)]"
+      className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/[0.12] bg-black/30 text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-accent/40 hover:text-foreground [html.light_&]:border-cyan-800/30 [html.light_&]:bg-white [html.light_&]:text-cyan-800 [html.light_&]:shadow-[0_0_20px_rgba(6,182,212,0.15)] ${className}`}
       whileHover={{ scale: 1.05, y: -1 }}
       whileTap={{ scale: 0.96 }}
       transition={{ duration: 0.2, ease: hudEase }}

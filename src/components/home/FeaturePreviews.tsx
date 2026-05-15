@@ -75,7 +75,7 @@ export function FeaturePreviews() {
           viewport={viewportOnce}
           transition={{ duration: 0.4, ease: hudEase, delay: 0.06 }}
         >
-          Build: Obsidian HUD / Mint signal
+          Build: Obsidian HUD · mint chrome
         </motion.p>
       </div>
 

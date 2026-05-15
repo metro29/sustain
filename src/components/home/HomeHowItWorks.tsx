@@ -25,7 +25,7 @@ const steps = [
     eyebrow: "Phase 02",
     title: "Analyze impact",
     description:
-      "Gemini-class models return water, carbon, labor, durability, and recyclability signals.",
+      "Gemini-class models return water, carbon, labor, durability, and recyclability readings.",
   },
   {
     eyebrow: "Phase 03",
