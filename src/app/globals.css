@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050608;
+  --foreground: #e6e9ee;
+  --muted: #7d8694;
+  --surface-elevated: rgba(14, 17, 22, 0.88);
+  --surface-muted: rgba(18, 21, 28, 0.94);
+  --border-subtle: rgba(255, 255, 255, 0.055);
+  --accent: #4db0a8;
+  --accent-soft: rgba(77, 176, 168, 0.1);
+  --accent-glow: rgba(77, 176, 168, 0.14);
+  --grid-line: rgba(94, 180, 172, 0.035);
+  /* Legacy token aliases */
+  --mint: var(--accent);
+  --mint-soft: var(--accent-soft);
+  --mint-glow: var(--accent-glow);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-accent: var(--accent);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-elevated: var(--surface-elevated);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    letter-spacing: -0.011em;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--foreground);
+  }
+}
+
+@utility surface-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  background: var(--surface-elevated);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 12px 40px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(18px);
+}
+
+@utility glow-accent {
+  box-shadow:
+    0 0 0 1px rgba(77, 176, 168, 0.1),
+    0 0 20px rgba(77, 176, 168, 0.06);
+}
+
+@utility glow-accent-strong {
+  box-shadow:
+    0 0 0 1px rgba(77, 176, 168, 0.14),
+    0 0 28px rgba(77, 176, 168, 0.08);
+}
+
+@utility text-glow-mint {
+  text-shadow: 0 0 24px rgba(77, 176, 168, 0.12);
+}
+
+@utility hud-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
